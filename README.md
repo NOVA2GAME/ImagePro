@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/banner.svg" alt="Nova ImagePro Banner" width="100%" />
+<img src="docs/media/banner.png" alt="Nova ImagePro Banner" width="100%" />
 
 <br />
 
@@ -32,15 +32,15 @@
 
 <table>
   <tr>
-    <td align="center" width="50%">
+    <td align="center" valign="top" width="50%">
       <img src="docs/media/procedural-showcase.png" alt="程序化 2D SDF 形状、描边与渐变效果" width="100%" />
       <br />
       <sub><strong>程序化 UI</strong>：2D SDF 圆角矩形 / 圆形 / 六边形、描边、外轮廓与渐变</sub>
     </td>
-    <td align="center" width="50%">
+    <td align="center" valign="top" width="50%">
       <img src="docs/media/blur-showcase.gif" alt="同帧逐层毛玻璃与实时叠加模糊效果" width="100%" />
       <br />
-      <sub><strong>同帧逐层毛玻璃 UI</strong>：实时叠加模糊前置场景与下层毛玻璃面板，无需拆 Canvas</sub>
+      <sub><strong>同帧逐层毛玻璃 UI</strong>：实时叠加模糊前置场景与下层毛玻璃面板</sub>
     </td>
   </tr>
 </table>
