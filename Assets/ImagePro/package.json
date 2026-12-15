@@ -1,0 +1,26 @@
+{
+  "name": "cn.nova2.imgpro",
+  "version": "1.0.0",
+  "displayName": "Nova ImagePro",
+  "description": "面向 Unity URP 与 UGUI 的 Image 扩展插件，提供程序化 2D SDF 形状、渐变、共享样式材质及同帧逐层毛玻璃 UI（支持多相机背景合成）功能。",
+  "unity": "2022.3",
+  "keywords": [
+    "ui",
+    "ugui",
+    "image",
+    "procedural",
+    "sdf",
+    "blur",
+    "frosted-glass",
+    "urp"
+  ],
+  "author": {
+    "name": "zsj",
+    "email": "76717757@qq.com",
+    "url": "https://www.nova2.cn"
+  },
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "14.0.11",
+    "com.unity.ugui": "1.0.0"
+  }
+}

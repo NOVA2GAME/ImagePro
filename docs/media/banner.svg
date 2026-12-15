@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Nova ImagePro — Procedural 2D SDF UI & Same-Frame Layered Blur UI for Unity URP">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="50%" stop-color="#111C35"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="glassStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="pillGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="1200" height="320" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Canvas Background -->
+    <rect width="1200" height="320" fill="url(#bg)"/>
+
+    <!-- Subtle Dot Grid -->
+    <g fill="#94A3B8" fill-opacity="0.12">
+      <circle cx="60" cy="48" r="1.5"/><circle cx="100" cy="48" r="1.5"/><circle cx="140" cy="48" r="1.5"/>
+      <circle cx="60" cy="88" r="1.5"/><circle cx="100" cy="88" r="1.5"/><circle cx="140" cy="88" r="1.5"/>
+      <circle cx="1060" cy="232" r="1.5"/><circle cx="1100" cy="232" r="1.5"/><circle cx="1140" cy="232" r="1.5"/>
+      <circle cx="1060" cy="272" r="1.5"/><circle cx="1100" cy="272" r="1.5"/><circle cx="1140" cy="272" r="1.5"/>
+    </g>
+
+    <!-- Ambient Glow Orbs -->
+    <circle cx="240" cy="110" r="190" fill="url(#orbCyan)"/>
+    <circle cx="960" cy="200" r="210" fill="url(#orbViolet)"/>
+    <circle cx="620" cy="290" r="150" fill="url(#orbPink)"/>
+
+    <!-- Left Procedural SDF Motif: Circle Ring + Rounded Card -->
+    <g opacity="0.9">
+      <circle cx="155" cy="175" r="70" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="10"/>
+      <circle cx="155" cy="175" r="70" fill="none" stroke="#E0F2FE" stroke-opacity="0.55" stroke-width="2"/>
+      <rect x="78" y="88" width="94" height="62" rx="16" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+    </g>
+
+    <!-- Right Procedural SDF Motif: Hexagon + Pill -->
+    <g opacity="0.9">
+      <polygon points="1020,76 1094,76 1130,140 1094,204 1020,204 984,140" fill="url(#hexGrad)" stroke="#A78BFA" stroke-opacity="0.6" stroke-width="2"/>
+      <rect x="954" y="196" width="128" height="40" rx="20" fill="#F472B6" fill-opacity="0.18" stroke="#F472B6" stroke-opacity="0.55" stroke-width="1.5"/>
+    </g>
+
+    <!-- Blurred Background Ribbons behind Center Glass Card -->
+    <g filter="url(#softBlur)" opacity="0.7">
+      <rect x="255" y="128" width="210" height="44" rx="22" fill="#38BDF8"/>
+      <rect x="735" y="148" width="210" height="44" rx="22" fill="#A855F7"/>
+      <circle cx="595" cy="160" r="56" fill="#F472B6"/>
+    </g>
+
+    <!-- Center Layered Frosted-Glass Card (Back Layer) -->
+    <rect x="260" y="68" width="680" height="196" rx="24" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+    <!-- Center Layered Frosted-Glass Card (Front Layer) -->
+    <rect x="240" y="54" width="720" height="212" rx="24" fill="url(#glassFill)" stroke="url(#glassStroke)" stroke-width="1.5"/>
+
+    <!-- Top Specular Highlight Line -->
+    <line x1="290" y1="55" x2="910" y2="55" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+
+    <!-- Center Typography -->
+    <rect x="520" y="78" width="160" height="26" rx="13" fill="url(#pillGrad)" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="600" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4" fill="#BAE6FD">UNITY URP · UGUI</text>
+
+    <text x="600" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-0.5" fill="url(#titleGrad)">Nova ImagePro</text>
+
+    <text x="600" y="198" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#CBD5E1">Procedural 2D SDF UI  ·  Shared Style Material  ·  Same-Frame Layered Blur UI</text>
+
+    <!-- Feature Chips inside Card -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E2E8F0">
+      <rect x="334" y="220" width="118" height="26" rx="8" fill="#0F172A" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="393" y="237" text-anchor="middle">2D SDF Shapes</text>
+
+      <rect x="464" y="220" width="128" height="26" rx="8" fill="#0F172A" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="528" y="237" text-anchor="middle">Dual Kawase Blur</text>
+
+      <rect x="604" y="220" width="134" height="26" rx="8" fill="#0F172A" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="671" y="237" text-anchor="middle">Multi-Camera Chain</text>
+
+      <rect x="750" y="220" width="116" height="26" rx="8" fill="#0F172A" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="808" y="237" text-anchor="middle">UPM Package</text>
+    </g>
+
+    <!-- Outer Border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="19.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  </g>
+</svg>
