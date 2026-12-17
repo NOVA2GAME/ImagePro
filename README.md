@@ -103,8 +103,8 @@ https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.0
 
 ### 程序集与命名空间
 
-- 业务运行时程序集（`.asmdef`）按需引用 `Nova.IMGPro`，代码命名空间为 `Nova.IMGPro`。
-- 编辑器扩展程序集按需引用 `Nova.IMGPro.Editor`，代码命名空间为 `Nova.IMGPro.Editor`。
+- 业务运行时程序集（`.asmdef`）按需引用 `Nova.ImagePro`，代码命名空间为 `Nova.IMGPro`。
+- 编辑器扩展程序集按需引用 `Nova.ImagePro.Editor`，代码命名空间为 `Nova.IMGPro.Editor`。
 - 未划分 `.asmdef` 的默认工程（`Assembly-CSharp`）会自动引用上述程序集。
 
 ---

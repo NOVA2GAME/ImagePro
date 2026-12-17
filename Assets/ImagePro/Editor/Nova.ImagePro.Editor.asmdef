@@ -1,11 +1,13 @@
 {
-    "name": "Nova.IMGPro",
-    "rootNamespace": "Nova.IMGPro",
+    "name": "Nova.ImagePro.Editor",
+    "rootNamespace": "Nova.IMGPro.Editor",
     "references": [
-        "Unity.RenderPipelines.Core.Runtime",
+        "Nova.ImagePro",
         "Unity.RenderPipelines.Universal.Runtime"
     ],
-    "includePlatforms": [],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

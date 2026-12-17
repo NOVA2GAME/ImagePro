@@ -1,3 +1,3 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("Nova.IMGPro.CompositionLab.Editor")]
+[assembly: InternalsVisibleTo("Nova.ImagePro.CompositionLab.Editor")]

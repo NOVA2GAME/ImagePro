@@ -1,18 +1,14 @@
 {
-    "name": "Nova.IMGPro.CompositionLab.Editor",
-    "rootNamespace": "Nova.IMGPro.CompositionLab.Editor",
+    "name": "Nova.ImagePro.CompositionLab",
+    "rootNamespace": "Nova.IMGPro.CompositionLab",
     "references": [
-        "Nova.IMGPro",
-        "Nova.IMGPro.Editor",
-        "Nova.IMGPro.CompositionLab",
+        "Nova.ImagePro",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.TextMeshPro",
         "UnityEngine.UI"
     ],
-    "includePlatforms": [
-        "Editor"
-    ],
+    "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
