@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
@@ -313,6 +314,13 @@ namespace Nova.IMGPro
 
         static bool IsSupportedShader(string shaderName) => shaderName == ShaderNames.DefaultUI || shaderName == ShaderNames.ImagePro
             || shaderName.StartsWith(ShaderNames.TextMeshProPrefix) && shaderName.IndexOf(ShaderNames.DistanceFieldKeyword, StringComparison.Ordinal) >= 0;
+
+        internal static bool IsAlphaOnlyTexture(Texture texture)
+        {
+            if (!texture) return false;
+            if (texture is Texture2D texture2D && texture2D.format == TextureFormat.Alpha8) return true;
+            return texture.graphicsFormat != GraphicsFormat.None && GraphicsFormatUtility.IsAlphaOnlyFormat(texture.graphicsFormat);
+        }
 
         void SuppressBatch(ReplayBatch batch, Camera[] activeCameras)
         {
@@ -777,8 +785,16 @@ namespace Nova.IMGPro
                 entry.Material.CopyPropertiesFromMaterial(actualMaterial);
                 entry.Properties.Clear();
                 // TMP 直接将字体图集保存在材质上；其主文字对象的 Graphic.mainTexture 仍可能是白图。
-                Texture texture = shaderName.StartsWith(ShaderNames.TextMeshProPrefix) ? actualMaterial.mainTexture : graphic.mainTexture;
-                entry.Properties.SetTexture("_MainTex", texture ? texture : Texture2D.whiteTexture);
+                bool isTmp = shaderName.StartsWith(ShaderNames.TextMeshProPrefix);
+                Texture texture = isTmp ? actualMaterial.mainTexture : graphic.mainTexture;
+                Texture resolvedTexture = texture ? texture : Texture2D.whiteTexture;
+                entry.Properties.SetTexture("_MainTex", resolvedTexture);
+                if (!isTmp)
+                {
+                    // 原生 CanvasRenderer 会为 Alpha8（如旧版 UI.Text 字体图集）注入 _TextureSampleAdd = (1,1,1,0)，
+                    // 重放路径需显式补齐，否则 RGB 通道采样为 0 会导致文字变黑。
+                    entry.Properties.SetVector("_TextureSampleAdd", IsAlphaOnlyTexture(resolvedTexture) ? new Vector4(1f, 1f, 1f, 0f) : Vector4.zero);
+                }
                 entry.Properties.SetFloat("unity_GUIZTestMode", (float)CompareFunction.Always);
                 entry.Properties.SetInt("_UIVertexColorAlwaysGammaSpace", 0);
 

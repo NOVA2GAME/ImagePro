@@ -13,9 +13,16 @@ namespace Nova.IMGPro.CompositionLab
             ImagePro image = new GameObject("ImagePro inputs", typeof(RectTransform), typeof(CanvasRenderer), typeof(ImagePro)).GetComponent<ImagePro>();
             Material shared = new(Shader.Find(ImagePro.ImageProShaderName));
             Texture2D atlas = new(64, 64);
+            Texture2D alphaOnly = new(16, 16, TextureFormat.Alpha8, false);
             Sprite sprite = Sprite.Create(atlas, new Rect(16, 16, 32, 32), Vector2.one * 0.5f, 100, 0, SpriteMeshType.FullRect);
             try
             {
+                AddLifecycleCheck("Integration/AlphaOnlyTextureDetection",
+                    UIBlurCompositionRenderer.IsAlphaOnlyTexture(alphaOnly)
+                    && !UIBlurCompositionRenderer.IsAlphaOnlyTexture(atlas)
+                    && !UIBlurCompositionRenderer.IsAlphaOnlyTexture(Texture2D.whiteTexture)
+                    && !UIBlurCompositionRenderer.IsAlphaOnlyTexture(null));
+
                 // ===== 动态材质不能继续改写共享参数 =====
                 shared.SetInt("_GradientColorLength", 2);
                 shared.SetInt("_GradientAlphaLength", 2);
@@ -59,6 +66,7 @@ namespace Nova.IMGPro.CompositionLab
                 Destroy(image.gameObject);
                 Destroy(shared);
                 Destroy(sprite);
+                Destroy(alphaOnly);
                 Destroy(atlas);
             }
         }
@@ -122,6 +130,7 @@ namespace Nova.IMGPro.CompositionLab
                 Destroy(temporary);
                 yield return null;
                 yield return CompareIntegrationCase(prefix + "-RemovedPanel", domain, panels);
+                yield return ValidateLegacyText(prefix + "-LegacyText", domain, first, second);
 
                 // 像素参考可能已回收面板状态，先恢复实际合成，防止对空资源的释放检查假通过。
                 domain.Mode = UIBlurCompositionRenderer.ProbeMode.Replay;
@@ -154,6 +163,107 @@ namespace Nova.IMGPro.CompositionLab
             First = first.gameObject.AddComponent<CompositionBlurPanel>();
             Second = second.gameObject.AddComponent<CompositionBlurPanel>();
             Probe.enabled = true;
+        }
+
+        static Font GetBuiltinLegacyFont()
+        {
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (!font) font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            return font;
+        }
+
+        IEnumerator ValidateLegacyText(string name, UIBlurComposition domain, ImagePro first, ImagePro second)
+        {
+            Font font = GetBuiltinLegacyFont();
+            AddLifecycleCheck(name + "/BuiltinFontAvailable", font);
+            if (!font) yield break;
+
+            GameObject labelObject = new("Legacy UI Text", typeof(RectTransform), typeof(Text));
+            labelObject.transform.SetParent(first.transform, false);
+            RectTransform rect = (RectTransform)labelObject.transform;
+            // 位于 B 面板中部：避开 FirstText（+75）与 C 黄条（-100），左侧为前景直显、右侧进入 D 面板模糊输入。
+            rect.anchoredPosition = new Vector2(0, -10);
+            rect.sizeDelta = new Vector2(500, 80);
+
+            Text label = labelObject.GetComponent<Text>();
+            label.font = font;
+            label.fontSize = 48;
+            label.fontStyle = FontStyle.Bold;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            label.verticalOverflow = VerticalWrapMode.Overflow;
+            label.color = new Color(1f, 0.08f, 0.08f, 1f);
+            label.text = "LEGACY TEXT 1234";
+            label.raycastTarget = false;
+
+            ImagePro[] panels = { first, second };
+            Texture2D replayCapture = null;
+            try
+            {
+                yield return null;
+                yield return new WaitForEndOfFrame();
+                Texture fontTexture = label.mainTexture;
+                AddLifecycleCheck(name + "/UsesAlpha8FontTexture",
+                    fontTexture && UIBlurCompositionRenderer.IsAlphaOnlyTexture(fontTexture),
+                    fontTexture ? $"Texture={fontTexture.name}; Format={fontTexture.graphicsFormat}" : "Texture=null");
+
+                // 同时验证前景绘制与被后方模糊面板 D 采集为前序输入时的像素一致性。
+                yield return CompareIntegrationCase(name, domain, panels);
+
+                // 显式核验重放画面内存在高亮度着色字形像素，避免缺失 _TextureSampleAdd 变黑漏检。
+                domain.Mode = UIBlurCompositionRenderer.ProbeMode.Replay;
+                for (int i = 0; i < 3; i++) yield return null;
+                yield return new WaitForEndOfFrame();
+                replayCapture = ScreenCapture.CaptureScreenshotAsTexture();
+                int coloredGlyphPixels = CountColoredPixelsInRect(replayCapture, rect,
+                    Probe.SourceCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : Probe.SourceCanvas.worldCamera);
+                AddLifecycleCheck(name + "/ColoredGlyphPixelsPresent", coloredGlyphPixels >= 100,
+                    $"ColoredPixels={coloredGlyphPixels}");
+
+                yield return CompareIntegrationCase(name + "-DynamicUpdate", domain, panels, () =>
+                {
+                    label.text = "UPDATED LEGACY\nFRAME " + Time.frameCount;
+                    label.color = new Color(0.25f, 0.95f, 0.45f, 0.85f);
+                });
+            }
+            finally
+            {
+                if (replayCapture) Destroy(replayCapture);
+                Destroy(labelObject);
+            }
+        }
+
+        static int CountColoredPixelsInRect(Texture2D screen, RectTransform rect, Camera camera)
+        {
+            Vector3[] corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            float minX = float.MaxValue;
+            float minY = float.MaxValue;
+            float maxX = float.MinValue;
+            float maxY = float.MinValue;
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(camera, corners[i]);
+                if (screenPoint.x < minX) minX = screenPoint.x;
+                if (screenPoint.y < minY) minY = screenPoint.y;
+                if (screenPoint.x > maxX) maxX = screenPoint.x;
+                if (screenPoint.y > maxY) maxY = screenPoint.y;
+            }
+            int x0 = Mathf.Clamp(Mathf.FloorToInt(minX), 0, screen.width - 1);
+            int y0 = Mathf.Clamp(Mathf.FloorToInt(minY), 0, screen.height - 1);
+            int x1 = Mathf.Clamp(Mathf.CeilToInt(maxX), 0, screen.width - 1);
+            int y1 = Mathf.Clamp(Mathf.CeilToInt(maxY), 0, screen.height - 1);
+            int count = 0;
+            for (int y = y0; y <= y1; y++)
+            {
+                for (int x = x0; x <= x1; x++)
+                {
+                    Color pixel = screen.GetPixel(x, y);
+                    // 目标文字为高亮纯红 (1, 0.08, 0.08)，与场景内其他颜色区分开，变黑时 r 接近 0。
+                    if (pixel.r > 0.75f && pixel.g < 0.25f && pixel.b < 0.25f) count++;
+                }
+            }
+            return count;
         }
 
         static int CountSourceRoots(UIBlurComposition domain, out int cameraRoots, out int overlayRoots)

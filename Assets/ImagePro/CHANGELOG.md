@@ -5,6 +5,14 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-18
+
+### Changed
+- 程序集命名从 `Nova.IMGPro*` 统一调整为 `Nova.ImagePro*`，代码命名空间与 `rootNamespace` 保持 `Nova.IMGPro*` 不变。
+
+### Fixed
+- 修复模糊 UI 重放链路未为单 Alpha 通道纹理（`Alpha8`，如旧版 `UnityEngine.UI.Text` 动态字体图集）注入 `_TextureSampleAdd` 导致文字变黑的问题，并补充旧版 `Text` 集成与回放回归测试。
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

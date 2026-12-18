@@ -6,7 +6,7 @@
 
 ![Unity](https://img.shields.io/badge/Unity-2022.3%2B-000000?style=flat-square&logo=unity&logoColor=white)
 ![URP](https://img.shields.io/badge/URP-14.0.11-2563EB?style=flat-square)
-![UPM](https://img.shields.io/badge/UPM-v1.0.0-16A34A?style=flat-square)
+![UPM](https://img.shields.io/badge/UPM-v1.0.1-16A34A?style=flat-square)
 ![Blur Backend](https://img.shields.io/badge/Blur%20UI-Windows%20%7C%20D3D11%20%7C%20Linear-7C3AED?style=flat-square)
 
 **面向 Unity URP 与 UGUI 的 `Image` 扩展插件**
@@ -86,7 +86,7 @@ https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro
 如需锁定特定版本标签、分支或提交，在末尾追加 `#<tag-or-branch>`：
 
 ```text
-https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.0
+https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.1
 ```
 
 ### 方式二：编辑 `Packages/manifest.json`
@@ -96,7 +96,7 @@ https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.0
 ```json
 {
   "dependencies": {
-    "cn.nova2.imgpro": "https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.0"
+    "cn.nova2.imgpro": "https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.1"
   }
 }
 ```

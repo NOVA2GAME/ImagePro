@@ -277,6 +277,71 @@ namespace Nova.IMGPro.CompositionLab
             });
             yield return Compare("ContinuousRemove", report, () => Destroy(added));
 
+            // ===== 旧版 UnityEngine.UI.Text（Alpha8 动态字体图集）=====
+            Font legacyFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (!legacyFont) legacyFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            if (legacyFont)
+            {
+                GameObject legacyContainer = new("LegacyTextCase", typeof(RectTransform));
+                legacyContainer.transform.SetParent(Cases[0].transform, false);
+                RectTransform containerRect = (RectTransform)legacyContainer.transform;
+                containerRect.anchorMin = Vector2.zero;
+                containerRect.anchorMax = Vector2.one;
+                containerRect.offsetMin = Vector2.zero;
+                containerRect.offsetMax = Vector2.zero;
+
+                GameObject backdropObject = new("Legacy backdrop", typeof(RectTransform), typeof(Image));
+                backdropObject.transform.SetParent(legacyContainer.transform, false);
+                RectTransform backdropRect = (RectTransform)backdropObject.transform;
+                backdropRect.sizeDelta = new Vector2(860, 320);
+                Image backdrop = backdropObject.GetComponent<Image>();
+                backdrop.color = new Color(0.12f, 0.14f, 0.18f, 1f);
+                backdrop.raycastTarget = false;
+
+                GameObject primaryObject = new("Legacy primary text", typeof(RectTransform), typeof(Text));
+                primaryObject.transform.SetParent(legacyContainer.transform, false);
+                RectTransform primaryRect = (RectTransform)primaryObject.transform;
+                primaryRect.anchoredPosition = new Vector2(0, 65);
+                primaryRect.sizeDelta = new Vector2(820, 140);
+                Text primaryText = primaryObject.GetComponent<Text>();
+                primaryText.font = legacyFont;
+                primaryText.fontSize = 60;
+                primaryText.fontStyle = FontStyle.Bold;
+                primaryText.alignment = TextAnchor.MiddleCenter;
+                primaryText.color = new Color(1f, 0.9f, 0.2f, 1f);
+                primaryText.text = "LEGACY TEXT 1234";
+                primaryText.raycastTarget = false;
+
+                GameObject translucentObject = new("Legacy translucent text", typeof(RectTransform), typeof(Text));
+                translucentObject.transform.SetParent(legacyContainer.transform, false);
+                RectTransform translucentRect = (RectTransform)translucentObject.transform;
+                translucentRect.anchoredPosition = new Vector2(0, -65);
+                translucentRect.sizeDelta = new Vector2(820, 140);
+                Text translucentText = translucentObject.GetComponent<Text>();
+                translucentText.font = legacyFont;
+                translucentText.fontSize = 54;
+                translucentText.fontStyle = FontStyle.Bold;
+                translucentText.alignment = TextAnchor.MiddleCenter;
+                translucentText.color = new Color(0.2f, 0.9f, 1f, 0.65f);
+                translucentText.text = "ALPHA8 TRANSLUCENT";
+                translucentText.raycastTarget = false;
+
+                try
+                {
+                    yield return Compare("LegacyText", report);
+                    yield return Compare("ContinuousLegacyTextUpdate", report, () =>
+                    {
+                        primaryText.text = "UPDATED LEGACY " + Time.frameCount;
+                        primaryText.color = new Color(0.3f, 1f, 0.45f, 0.9f);
+                        translucentText.text = "DYNAMIC FONT " + Time.frameCount;
+                    });
+                }
+                finally
+                {
+                    Destroy(legacyContainer);
+                }
+            }
+
             if (Probe.SourceCanvas.renderMode == RenderMode.ScreenSpaceCamera)
             {
                 yield return Compare("CameraPlaneDistance", report, () => Probe.SourceCanvas.planeDistance = 4);
