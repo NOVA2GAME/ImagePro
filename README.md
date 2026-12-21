@@ -71,32 +71,60 @@
 
 ## 安装方式（UPM via Git）
 
-本仓库以整个工程为 Git 根目录，插件包位于子目录 `Assets/ImagePro`，可通过 UPM 的 `?path=` 参数直接按包安装，不会将仓库内的验证工程（`ImageProLab`）引入业务项目。
+本仓库以整个工程为 Git 根目录，插件包位于子目录 `Assets/ImagePro`，可通过 UPM 的 `?path=` 参数直接按包安装，不会将仓库内的验证工程（`ImageProLab`）引入业务项目。提供 **GitHub 主仓库** 与 **Gitee 镜像仓库**，可按网络环境任选其一。
 
 ### 方式一：通过 Unity Package Manager 界面安装
 
 1. 打开 `Window > Package Manager`。
 2. 点击左上角 `+` → `Add package from git URL...`。
-3. 输入仓库地址并附带插件子目录路径：
+3. 输入以下任意仓库地址（附带插件子目录路径）：
+
+**GitHub：**
 
 ```text
 https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro
 ```
 
+**Gitee 镜像：**
+
+```text
+https://gitee.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro
+```
+
 如需锁定特定版本标签、分支或提交，在末尾追加 `#<tag-or-branch>`：
+
+**GitHub：**
 
 ```text
 https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.1
 ```
 
+**Gitee 镜像：**
+
+```text
+https://gitee.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.1
+```
+
 ### 方式二：编辑 `Packages/manifest.json`
 
-在目标 Unity 工程的 `Packages/manifest.json` 的 `dependencies` 中添加：
+在目标 Unity 工程的 `Packages/manifest.json` 的 `dependencies` 中添加（GitHub 与 Gitee 镜像二选一）：
+
+**GitHub：**
 
 ```json
 {
   "dependencies": {
     "cn.nova2.imgpro": "https://github.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.1"
+  }
+}
+```
+
+**Gitee 镜像：**
+
+```json
+{
+  "dependencies": {
+    "cn.nova2.imgpro": "https://gitee.com/NOVA2GAME/ImagePro.git?path=/Assets/ImagePro#v1.0.1"
   }
 }
 ```
